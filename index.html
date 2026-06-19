@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raposa Vales</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <section id="splashScreen" class="splash-screen">
+  <img src="logo.png" alt="Logo Raposa" class="splash-logo">
+
+  <h1>Raposa Vales</h1>
+  <p>Carregando seus dados...</p>
+</section>
+
+  <div id="toast" class="toast"></div>
+
+<section id="telaLogin" class="login-page">
+
+  <div class="login-card">
+
+    <img src="logo.png" alt="Logo Raposa Vales" class="login-logo">
+
+    <h1>Raposa</h1>
+    <p class="login-subtitle">Controle inteligente das suas dívidas</p>
+
+    <div class="login-tabs">
+      <button id="btnAbaLogin" class="tab active" onclick="mostrarLogin()">Entrar</button>
+      <button id="btnAbaCadastro" class="tab" onclick="mostrarCadastro()">Criar conta</button>
+    </div>
+
+    <div id="areaLogin">
+      <input type="email" id="emailLogin" placeholder="Email">
+      <input type="password" id="senhaLogin" placeholder="Senha">
+
+      <button class="btn-principal" onclick="fazerLogin()">Entrar</button>
+
+      <button class="btn-esqueceu" onclick="recuperarSenha()">
+          Esqueceu sua senha?
+      </button>
+    </div>
+
+    <div id="areaCadastro" class="escondido">
+      <input type="text" id="nomeCadastro" placeholder="Nome">
+      <input type="email" id="emailCadastro" placeholder="Email">
+      <input type="password" id="senhaCadastro" placeholder="Senha">
+
+      <button class="btn-principal" onclick="criarConta()">Criar conta</button>
+    </div>
+
+    <p class="login-footer">🦊 Raposa</p>
+
+  </div>
+
+</section>
+
+<main class="container" id="app">
+
+<div class="topbar">
+  <button id="btnMenu" class="btn-menu" onclick="alternarMenu()">☰</button>
+
+  <div class="topbar-titulo">
+    <h1>🦊 Raposa Vales</h1>
+    <p id="subtituloDinamico">Controle inteligente das suas quinzenas</p>
+  </div>
+
+  <div class="topbar-direita">
+  <button id="btnOcultarValores" class="btn-topbar-futuro" onclick="alternarValores()">
+    <i data-lucide="eye"></i>
+  </button>
+
+  <button class="btn-topbar-futuro" title="Em breve">
+    🔔
+  </button>
+</div>
+
+</div>
+
+<aside id="menuLateral" class="menu-lateral">
+  <div class="menu-header">
+  <img src="logo.png" alt="Logo Raposa" class="menu-logo">
+
+  <div>
+    <h3>Raposa</h3>
+    <p id="saudacaoUsuario">Olá 👋</p>
+  </div>
+</div>
+
+  <button>🏠 Início</button>
+  <button onclick="abrirHistorico()">📜 Histórico</button>
+  <button>👤 Perfil</button>
+  <button>🎨 Tema</button>
+  <button>🌎 Idioma</button>
+  <button onclick="abrirConfiguracoesVales()">⚙️ Configurações dos Vales</button>
+  <button onclick="deslogar()">🚪 Sair</button>
+</aside>
+
+<div id="fundoMenu" class="fundo-menu" onclick="fecharMenu()"></div>
+
+
+
+  <section class="dashboard">
+
+  <div class="card-destaque">
+    <span>💰</span>
+    <h3>Total atual em vales</h3>
+    <p id="saldoAtual">R$ 0,00</p>
+  </div>
+
+  <div class="mini-cards">
+    <div>
+      <span>📅</span>
+      <h3>Próxima quinzena</h3>
+      <p id="proximaQuinzena">--/--/----</p>
+    </div>
+
+    <div>
+      <span>⏳</span>
+      <h3>Normalização</h3>
+      <p id="dataNormalizacao">00/00/2026</p>
+    </div>
+
+    <div>
+      <span>🕒</span>
+      <h3>Tempo restante</h3>
+      <p id="tempoRestante">Calculando...</p>
+    </div>
+
+    <div>
+      <span>✅</span>
+      <h3>Sobra final</h3>
+      <p id="sobraFinal">R$ 0,00</p>
+    </div>
+  </div>
+</section>
+
+<section class="atalhos-home">
+
+  <button class="atalho-card" onclick="abrirModalAdicionar()">
+    <span class="atalho-icone icone-adicionar">+</span>
+    <div>
+      <h3>Adicionar Vale</h3>
+      <p>Registrar um novo vale</p>
+    </div>
+  </button>
+
+  <button class="atalho-card" onclick="abrirModalDescontar()">
+    <span class="atalho-icone icone-descontar">−</span>
+    <div>
+      <h3>Descontar Vale</h3>
+      <p>Abater um valor manual</p>
+    </div>
+  </button>
+
+</section>
+
+  <section class="card">
+    <h2>Status da quinzena</h2>
+    <p id="statusQuinzena"></p>
+  </section>
+
+<section id="telaHistorico" class="tela-historico escondido">
+  <h2>Histórico</h2>
+  <button class="modal-fechar" onclick="fecharHistorico()">×</button>
+  <ul id="historico"></ul>
+  <button class="limpar" onclick="resetarSistema()">Resetar Sistema</button>
+</section>
+
+  <section class="instalar-app" id="areaInstalarApp">
+  <h3>Gostou do Raposa Vales?</h3>
+  <p>Instale o aplicativo e tenha acesso rápido direto da tela inicial.</p>
+
+  <button id="btnInstalarApp">
+    📲 Instalar Aplicativo
+  </button>
+</section>
+
+<footer class="copyright">
+  <p>
+    © 2026 Alessandro & Sabrina • Raposa Vales
+  </p>
+</footer>
+
+</main>
+
+<div id="modalFundo" class="modal-fundo" onclick="fecharModal()">
+  <div class="modal-raposa" onclick="event.stopPropagation()">
+
+    <button class="modal-fechar" onclick="fecharModal()">×</button>
+
+    <div class="modal-header">
+      <div id="modalIcone" class="modal-icone">+</div>
+
+      <div>
+        <h2 id="modalTitulo">Adicionar Vale</h2>
+        <p id="modalDescricao">Informe o valor e a data.</p>
+      </div>
+    </div>
+
+    <input type="number" id="modalValor" placeholder="Valor">
+    <input type="date" id="modalData">
+
+    <button id="modalBotao" class="btn-principal" onclick="salvarModal()">Salvar</button>
+
+  </div>
+</div>
+
+<section id="configInicial" class="config-inicial escondido">
+  <div class="config-card">
+
+    <div class="config-step ativo" id="step1">
+      <h2>Bem-vindo ao Raposa 🦊</h2>
+      <p>Qual o total atual dos seus vales?</p>
+      <input type="number" id="configTotalInicial" placeholder="Ex: 3464.63">
+      <button class="btn-principal" onclick="proximoStepConfig()">Continuar</button>
+    </div>
+
+    <div class="config-step" id="step2">
+      <h2>Pagamento</h2>
+      <p>Quanto é descontado por pagamento?</p>
+      <input type="number" id="configValorPagamento" placeholder="Ex: 810.50">
+      <button class="btn-principal" onclick="proximoStepConfig()">Continuar</button>
+    </div>
+
+    <div class="config-step" id="step3">
+      <h2>Tipo de pagamento</h2>
+      <p>Como você recebe?</p>
+
+      <div class="tipo-pagamento">
+        <button id="btnQuinzenal" onclick="selecionarTipoPagamento('quinzenal')">Quinzenal</button>
+        <button id="btnMensal" onclick="selecionarTipoPagamento('mensal')">Mensal</button>
+      </div>
+    </div>
+
+    <div class="config-step" id="step4">
+      <h2>Dias de pagamento</h2>
+      <p id="textoDiasPagamento">Informe os dias do pagamento</p>
+
+      <div id="areaDiasQuinzenal">
+        <input type="number" id="configDia1" placeholder="Dia do 1º pagamento">
+        <input type="number" id="configDia2" placeholder="Dia do 2º pagamento">
+      </div>
+
+      <div id="areaDiasMensal" class="escondido">
+        <input type="number" id="configDiaMensal" placeholder="Dia do pagamento">
+      </div>
+
+      <button class="btn-principal" onclick="salvarConfiguracaoInicial()">Começar</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="telaConfigVales" class="tela-config-vales escondido">
+  <div class="config-vales-card">
+
+    <button class="modal-fechar" onclick="fecharConfiguracoesVales()">×</button>
+
+    <h2>Configurações dos Vales</h2>
+    <p>Altere como seus pagamentos e vales são calculados.</p>
+
+    <label>Saldo atual dos vales</label>
+    <input type="number" id="editSaldoAtual" placeholder="Ex: 1200">
+
+    <label>Valor descontado por pagamento</label>
+    <input type="number" id="editValorPagamento" placeholder="Ex: 810.50">
+
+    <label>Tipo de pagamento</label>
+    <div class="tipo-pagamento">
+      <button id="editBtnQuinzenal" onclick="selecionarTipoConfigVales('quinzenal')">Quinzenal</button>
+      <button id="editBtnMensal" onclick="selecionarTipoConfigVales('mensal')">Mensal</button>
+    </div>
+
+    <div id="editAreaQuinzenal">
+      <label>Dias do pagamento</label>
+      <input type="number" id="editDia1" placeholder="Dia 1">
+      <input type="number" id="editDia2" placeholder="Dia 2">
+    </div>
+
+    <div id="editAreaMensal" class="escondido">
+      <label>Dia do pagamento</label>
+      <input type="number" id="editDiaMensal" placeholder="Dia">
+    </div>
+
+    <button class="btn-principal" onclick="salvarConfiguracoesValesTela()">
+      Salvar alterações
+    </button>
+
+  </div>
+</section>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
